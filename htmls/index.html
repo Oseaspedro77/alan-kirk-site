@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Site oficial de Alan Kirk, escritor. Conheça seus livros, sua história e suas publicações.">
+
+    <title>Alan Kirk | Escritor</title>
+
+    <link rel="stylesheet" href="../css.s/css/global.css">
+    <link rel="stylesheet" href="../css.s/css/inicio.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <main>
+
+        <!-- BANNER PRINCIPAL -->
+        <section class="home-hero" id="inicio">
+
+            <!-- CABEÇALHO -->
+            <header class="site-header">
+
+                <div class="content-width">
+
+                    <a href="index.html" class="brand">
+                        <img src="../../assets/books-assets/Signature-Logo.png" alt="Assinatura Alan Kirk">
+                    </a>
+
+                    <nav class="main-nav" aria-label="Navegação principal">
+                        <a href="#inicio">Início</a>
+                        <a href="loja.html#contato">Contato</a>
+                        <a href="loja.html#lancamentos">Lançamentos</a>
+                        <a href="#livros">Livros</a>
+                        <a href="#publicacoes">Blog</a>
+                        <a href="loja.html">Loja</a>
+                    </nav>
+
+                </div>
+
+            </header>
+
+
+            <!-- COMPOSIÇÃO VISUAL DO BANNER -->
+            <div class="hero-layout">
+
+                <div class="hero-content">
+
+                    <div class="hero-content-inner">
+
+                        <h1>
+                            Histórias que<br>
+                            Inspiram a Alma
+                        </h1>
+
+                        <p class="hero-subtitle">
+                            Alan Kirk — O Arquiteto de Histórias
+                        </p>
+
+                        <p class="hero-description">
+                            Conheça as obras, ideias e histórias de Alan Kirk.
+                        </p>
+
+                        <a href="#livros" class="hero-button">
+                            Conheça Meus Livros
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- VITRINE DE LIVROS -->
+        <section class="books-section" id="livros">
+
+            <div class="content-width">
+
+                <div class="books-heading">
+
+                    <div class="books-heading-text">
+
+                        <h2>Meus Livros</h2>
+
+                        <p>
+                            Conheça as obras de Alan Kirk e descubra histórias que permanecem além das páginas.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- CARROSSEL -->
+                <div class="books-carousel">
+
+                    <!-- LIVROS ANTERIORES -->
+                    <button class="books-arrow books-arrow-prev" type="button" aria-label="Ver livros anteriores"
+                        data-books-prev>
+                        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                    </button>
+
+                    <!-- VISUALIZAÇÃO DAS CAPAS -->
+                    <div class="books-viewport">
+
+                        <div class="books-list" data-books-track>
+                            <!-- Os livros serão inseridos pelo inicio.js -->
+                        </div>
+
+                    </div>
+
+                    <!-- PRÓXIMOS LIVROS -->
+                    <button class="books-arrow books-arrow-next" type="button" aria-label="Ver próximos livros"
+                        data-books-next>
+                        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                    </button>
+
+                </div>
+
+                <!-- MODELO DE CADA CAPA -->
+                <template id="book-card-template">
+
+                    <article class="book-card">
+
+                        <img class="book-cover-image" src="" alt="Capa do livro">
+
+                    </article>
+
+                </template>
+
+            </div>
+
+        </section>
+
+
+        <!-- MODAL DE SINOPSE -->
+        <div class="book-modal" id="bookModal" role="dialog" aria-modal="true" aria-hidden="true"
+            aria-labelledby="bookModalTitle">
+
+            <div class="book-modal-content">
+
+                <button class="book-modal-close" type="button" aria-label="Fechar">
+                    &times;
+                </button>
+
+                <img class="book-modal-cover" src="" alt="Capa do livro">
+
+                <div class="book-modal-info">
+
+                    <h2 class="book-modal-title" id="bookModalTitle"></h2>
+
+                    <p class="book-modal-synopsis">
+                        Em desenvolvimento
+                    </p>
+
+                    <div class="book-modal-actions">
+
+                        <a href="loja.html" class="book-modal-store">
+                            Ir para a Loja
+                        </a>
+
+                        <a href="index.html" class="book-modal-home">
+                            Voltar ao Início
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SOBRE O AUTOR -->
+        <section class="author-section" id="autor">
+            <div class="content-width">
+                <div class="author-content">
+                    <span class="section-label">O escritor por trás das histórias</span>
+                    <h2>Conheça Alan Kirk</h2>
+
+                    <p>
+                        Uma trajetória marcada pela criatividade, pela sensibilidade
+                        e pela paixão por contar histórias.
+                    </p>
+
+                    <p class="publication-pendentes">
+                        obs: Informações sobre o autor serão adicionadas posteriormente.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PUBLICAÇÕES / BLOG -->
+        <section class="publications-section" id="publicacoes">
+
+            <div class="content-width">
+                <div class="publications-heading">
+                    <span class="section-label">Ideias, reflexões e literatura</span>
+                    <h2>Artigos e Publicações</h2>
+
+                    <p>
+                        Um espaço para compartilhar pensamentos, inspirações
+                        e conteúdos relacionados ao universo literário.
+                    </p>
+
+                    <p class="publication-pendentes">
+                        obs: Os artigos serão adicionados posteriormente.
+                    </p>
+                </div>
+
+                <div class="publica">
+                    <!-- Os artigos serão adicionados posteriormente -->
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+    <footer class="site-footer">
+
+        <div class="content-width">
+
+            <p>
+                &copy;
+                <span id="current-year"></span>
+                Alan Kirk. Todos os direitos reservados.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="../js/inicio.js" defer></script>
+
+
+</body>
+
+</html>

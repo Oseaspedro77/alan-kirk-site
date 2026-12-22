@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Revise seu carrinho, calcule o frete e finalize sua compra.">
+
+    <title>Meu Carrinho | Alan Kirk</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css.s/css/global.css">
+    <link rel="stylesheet" href="../css.s/css/carrinho.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body class="cart-page">
+
+    <!-- CABEÇALHO -->
+    <header class="site-header cart-page-header">
+
+        <a class="brand" href="index.html" aria-label="Página inicial de Alan Kirk">
+            <img class="brand-logo" src="../assets/books-assets/Signature-Logo.png" alt="Alan Kirk — Escritor">
+        </a>
+
+        <div class="header-actions">
+
+            <a class="cart-link active" href="carrinho.html" aria-label="Carrinho de compras" aria-current="page">
+                <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+                <span class="cart-count">0</span>
+            </a>
+
+            <nav class="main-nav" aria-label="Navegação principal">
+                <a href="index.html">Início</a>
+            
+            </nav>
+
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- BANNER -->
+        <section class="cart-hero">
+
+            <div class="cart-hero-content">
+
+
+
+            </div>
+
+        </section>
+
+
+        <!-- ETAPAS DA COMPRA -->
+        <section class="checkout-progress content-width" aria-label="Etapas da compra">
+
+            <div class="progress-step active" aria-current="step">
+                <span class="step-number">1</span>
+
+                <div>
+                    <strong>Carrinho</strong>
+                    <small>Seus livros</small>
+                </div>
+            </div>
+
+            <span class="progress-line"></span>
+
+            <div class="progress-step">
+                <span class="step-number">2</span>
+
+                <div>
+                    <strong>Entrega</strong>
+                    <small>Endereço e frete</small>
+                </div>
+            </div>
+
+            <span class="progress-line"></span>
+
+            <div class="progress-step">
+                <span class="step-number">3</span>
+
+                <div>
+                    <strong>Pagamento</strong>
+                    <small>Escolha a forma de pagamento</small>
+                </div>
+            </div>
+
+            <span class="progress-line"></span>
+
+            <div class="progress-step">
+                <span class="step-number">4</span>
+
+                <div>
+                    <strong>Confirmação</strong>
+                    <small>Pedido realizado</small>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- CONTEÚDO DO CARRINHO -->
+        <section class="cart-layout content-width">
+
+            <!-- COLUNA ESQUERDA -->
+            <div class="cart-main-column">
+
+                <section class="cart-items-panel">
+
+                    <div class="panel-heading">
+                        <h2>
+                            <span aria-hidden="true">
+                                <i class="fas fa-book"></i>
+                            </span>
+                            Itens do Carrinho
+                        </h2>
+                    </div>
+
+                    <!-- PRODUTOS ADICIONADOS -->
+                    <div class="cart-items" id="cart-items">
+
+                        <!-- O JAVASCRIPT INSERIRÁ OS PRODUTOS AQUI -->
+
+                    </div>
+
+                    <!-- CARRINHO VAZIO -->
+                    <div class="cart-empty" id="cart-empty" hidden>
+
+                        <span aria-hidden="true">
+                            <i class="fas fa-shopping-cart"></i>
+                        </span>
+
+                        <h3>Seu carrinho está vazio</h3>
+
+                        <p>
+                            Você ainda não adicionou nenhum livro.
+                        </p>
+
+                        <a href="loja.html" class="continue-shopping">
+                            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                        </a>
+
+                    </div>
+
+                    <!-- MODELO DE PRODUTO -->
+                    <template id="cart-item-template">
+
+                        <article class="cart-item" data-cart-item>
+
+                            <img class="cart-item-image" src="" alt="">
+
+                            <div class="cart-item-info">
+
+                                <h3 class="cart-item-title"></h3>
+
+                                <p class="cart-item-description"></p>
+
+                                <div class="cart-item-details">
+                                    <span>Livro físico</span>
+                                    <span class="stock-status">
+                                        <i class="fas fa-check"></i>
+                                    </span>
+                                </div>
+
+                            </div>
+
+                            <div class="cart-item-controls">
+
+                                <div class="quantity-control">
+
+                                    <button type="button" class="quantity-decrease" aria-label="Diminuir quantidade">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+
+                                    <span class="quantity-value">1</span>
+
+                                    <button type="button" class="quantity-increase" aria-label="Aumentar quantidade">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+
+                                </div>
+
+                                <button type="button" class="remove-item" aria-label="Remover livro do carrinho">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+
+                                <strong class="cart-item-price"></strong>
+
+                            </div>
+
+                        </article>
+
+                    </template>
+
+                    <div class="cart-panel-footer">
+
+                        <a href="loja.html" class="continue-shopping">
+                            <i class="fas fa-arrow-left"></i> Continuar Comprando
+                        </a>
+
+                    </div>
+
+                </section>
+
+
+                <!-- BENEFÍCIOS -->
+                <section class="cart-benefits" id="contato" aria-label="Benefícios da compra">
+
+                    <div class="benefit-card" id="seguranca">
+
+                        <span class="benefit-icon" aria-hidden="true">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </span>
+
+                        <strong>Compra Segura</strong>
+
+                        <p>
+                            Seus dados protegidos com criptografia.
+                        </p>
+
+                    </div>
+
+                    <div class="benefit-card">
+
+                        <span class="benefit-icon" aria-hidden="true">
+                            <i class="fa-regular fa-credit-card"></i>
+                        </span>
+
+                        <strong>Diversas Formas de Pagamento</strong>
+
+                        <p>
+                            Pix, cartão de crédito e boleto.
+                        </p>
+
+                    </div>
+
+                    <div class="benefit-card">
+
+                        <span class="benefit-icon" aria-hidden="true">
+                            <i class="fa-solid fa-truck-fast"></i>
+                        </span>
+
+                        <strong>Frete para Todo o Brasil</strong>
+
+                        <p>
+                            Entrega pelos Correios com rastreamento.
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- COLUNA DIREITA -->
+            <aside class="cart-sidebar">
+
+                <!-- CÁLCULO DE FRETE -->
+                <section class="shipping-panel" id="frete">
+
+                    <div class="shipping-heading">
+
+                        <span aria-hidden="true">
+                            <i class="fa-solid fa-truck"></i>
+                        </span>
+
+                        <div>
+                            <h2>Calcular Frete</h2>
+
+                            <p>
+                                Informe seu CEP para ver as opções de entrega.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <form id="shipping-form" class="shipping-form">
+
+                        <label for="shipping-cep" class="sr-only">
+                            CEP de entrega
+                        </label>
+
+                        <div class="cep-control">
+
+                            <span aria-hidden="true">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </span>
+
+                            <input type="text" id="shipping-cep" name="cep" placeholder="00000-000" inputmode="numeric"
+                                autocomplete="postal-code" maxlength="9" required>
+
+                            <button type="submit" id="calculate-shipping">
+                                <span aria-hidden="true">
+                                    <i class="fa-solid fa-calculator"></i>
+                                </span>
+                                Calcular
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <div class="shipping-results" id="shipping-results" hidden>
+
+                        <h3>Opções de Entrega</h3>
+
+                        <div id="shipping-options">
+
+                            <!-- OPÇÕES DE FRETE SERÃO INSERIDAS PELO JAVASCRIPT -->
+
+                        </div>
+
+                    </div>
+
+                    <p class="shipping-message" id="shipping-message" role="status" aria-live="polite"></p>
+
+                </section>
+
+
+                <!-- RESUMO DO PEDIDO -->
+                <section class="order-summary" id="pagamento">
+
+                    <h2>Resumo do Pedido</h2>
+
+                    <div class="summary-row">
+                        <span>Subtotal (<span id="summary-quantity">0</span> itens)</span>
+                        <strong id="summary-subtotal">R$ 0,00</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>
+                            <i class="fa-solid fa-truck" aria-hidden="true"></i>
+                        </span>
+                        <strong id="summary-shipping">A calcular</strong>
+                    </div>
+
+                    <div class="summary-divider"></div>
+
+                    <div class="summary-total">
+                        <strong>Total</strong>
+                        <strong id="summary-total">R$ 0,00</strong>
+                    </div>
+
+                    <button type="button" class="checkout-button" id="checkout-button" disabled>
+                        <span aria-hidden="true">
+                            <i class="fa-regular fa-credit-card" aria-hidden="true"></i>
+                        </span>
+                        Finalizar Compra
+                        <span aria-hidden="true">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </button>
+
+                    <p class="checkout-message" id="checkout-message" role="status"></p>
+
+                </section>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+    <!-- JAVASCRIPT -->
+    <script src="../js/api.js" defer></script>
+    <script src="../js/carrinho.js" defer></script>
+
+</body>
+
+</html>

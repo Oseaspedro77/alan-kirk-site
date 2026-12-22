@@ -1,0 +1,887 @@
+
+/* =====================================================
+   CARRINHO — CARLOS ALMEIDA
+   ===================================================== */
+
+/* CONFIGURAÇÕES GERAIS */
+
+body {
+    background: var(--creme, #f7f0e5);
+    color: var(--texto, #17140f);
+}
+
+.cart-layout,
+.checkout-progress {
+    width: min(1470px, calc(100% - 40px));
+    margin-inline: auto;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* =====================================================
+   BANNER
+   ===================================================== */
+
+.cart-hero {
+    position: relative;
+    min-height: 175px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    color: #fffaf1;
+    text-align: center;
+    background:
+        linear-gradient(rgba(0, 24, 17, 0.55), rgba(0, 24, 17, 0.72)),
+        url("../../assets/meu-kart-desk.png") center 55% / cover no-repeat;
+}
+
+.cart-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.cart-hero-icon {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--dourado, #d6ad58);
+    font-size: 27px;
+}
+
+.cart-hero h1 {
+    margin: 0;
+    color: #fffaf1;
+    font-family: var(--fonte-titulo, Georgia, serif);
+    font-size: clamp(27px, 4vw, 38px);
+    font-weight: 600;
+}
+
+.cart-hero p {
+    margin: 7px 0 0;
+    color: #f4ead8;
+    font-size: 15px;
+}
+
+
+/* =====================================================
+   ETAPAS DA COMPRA
+   ===================================================== */
+
+.checkout-progress {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 20px 35px;
+    background: var(--creme-claro, #fffaf1);
+    border-bottom: 1px solid #e7dcc9;
+}
+
+.progress-step {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+}
+
+.step-number {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #d8c9af;
+    border-radius: 50%;
+    color: #8a7658;
+    font-family: var(--fonte-titulo, Georgia, serif);
+    font-size: 15px;
+}
+
+.progress-step.active .step-number {
+    color: #fff;
+    background: var(--verde, #002f20);
+    border-color: var(--verde, #002f20);
+}
+
+.progress-step div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.progress-step strong {
+    color: var(--texto, #17140f);
+    font-size: 13px;
+}
+
+.progress-step small {
+    color: #817767;
+    font-size: 11px;
+}
+
+.progress-line {
+    flex: 1;
+    min-width: 12px;
+    height: 1px;
+    background: #c9b99e;
+}
+
+
+/* =====================================================
+   ESTRUTURA PRINCIPAL
+   ===================================================== */
+
+.cart-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+    align-items: start;
+    gap: 20px;
+    padding-top: 20px;
+    padding-bottom: 30px;
+}
+
+.cart-main-column,
+.cart-sidebar {
+    min-width: 0;
+}
+
+.cart-main-column {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.cart-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+
+/* =====================================================
+   PAINÉIS
+   ===================================================== */
+
+.cart-items-panel,
+.shipping-panel,
+.order-summary {
+    overflow: hidden;
+    background: var(--creme-claro, #fffaf1);
+    border: 1px solid #e7dcc9;
+    border-radius: 11px;
+}
+
+.panel-heading {
+    padding: 14px 17px;
+    background: #f2d9ef;
+    border-bottom: 1px solid #e4d8c5;
+}
+
+.panel-heading h2,
+.shipping-heading h2,
+.order-summary h2 {
+    margin: 0;
+    color: var(--texto, #17140f);
+    font-family: var(--fonte-titulo, Georgia, serif);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.panel-heading h2 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+
+/* =====================================================
+   PRODUTOS DO CARRINHO
+   ===================================================== */
+
+.cart-items {
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-item {
+    display: grid;
+    grid-template-columns: 82px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    border-bottom: 1px solid #eee5d8;
+}
+
+.cart-item-image {
+    width: 82px;
+    height: 112px;
+    object-fit: cover;
+    border-radius: 4px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+}
+
+.cart-item-info {
+    min-width: 0;
+}
+
+.cart-item-title {
+    margin: 0 0 7px;
+    color: var(--texto, #17140f);
+    font-family: var(--fonte-titulo, Georgia, serif);
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.cart-item-description {
+    margin: 0 0 12px;
+    color: #655d51;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.cart-item-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: #665e52;
+    font-size: 12px;
+}
+
+.stock-status {
+    color: #176b3d;
+    font-weight: 600;
+}
+
+.cart-item-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+    border: 1px solid #d9cdbb;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.quantity-control button {
+    width: 29px;
+    height: 29px;
+    border: 0;
+    background: #f6f0e6;
+    color: var(--verde, #002f20);
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.quantity-control button:hover {
+    background: #e9dfcf;
+}
+
+.quantity-value {
+    min-width: 28px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.remove-item {
+    align-self: flex-end;
+    border: 0;
+    background: transparent;
+    color: #a7352d;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.cart-item-price {
+    color: var(--verde, #002f20);
+    font-family: var(--fonte-titulo, Georgia, serif);
+    font-size: 17px;
+    white-space: nowrap;
+}
+
+
+/* =====================================================
+   CARRINHO VAZIO
+   ===================================================== */
+
+.cart-empty {
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.cart-empty > span {
+    color: var(--dourado-escuro, #a77a2d);
+    font-size: 38px;
+}
+
+.cart-empty h3 {
+    margin: 12px 0 5px;
+    font-family: var(--fonte-titulo, Georgia, serif);
+    font-size: 20px;
+}
+
+.cart-empty p {
+    color: #746b5f;
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   BOTÃO CONTINUAR COMPRANDO
+   ===================================================== */
+
+.cart-panel-footer {
+    padding: 14px 17px;
+}
+
+.continue-shopping {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 7px 14px;
+    border: 1px solid #cdbb9e;
+    border-radius: 7px;
+    color: var(--texto, #17140f);
+    background: transparent;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s;
+}
+
+.continue-shopping:hover {
+    color: #fff;
+    background: var(--verde, #002f20);
+    border-color: var(--verde, #002f20);
+}
+
+
+/* =====================================================
+   BENEFÍCIOS
+   ===================================================== */
+
+.cart-benefits {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 17px 10px;
+    background: #f3eadb;
+    border: 1px solid #e7dcc9;
+    border-radius: 10px;
+    
+}
+
+.benefit-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 4px 8px;
+
+}
+
+.benefit-icon {
+    margin-bottom: 7px;
+    color: var(--dourado-escuro, #a77a2d);
+    font-size: 25px;
+}
+
+.benefit-card strong {
+    max-width: 150px;
+    color: var(--texto, #17140f);
+    font-family: var(--fonte-titulo, Georgia, serif);
+    font-size: 13px;
+}
+
+.benefit-card p {
+    margin: 5px 0 0;
+    color: #6f6659;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+
+/* =====================================================
+   CÁLCULO DE FRETE
+   ===================================================== */
+.cart-items-panel {
+    height: auto;
+}
+
+.shipping-panel {
+    min-height: 140px;
+}
+
+.shipping-panel {
+    padding: 16px;
+}
+
+.shipping-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 13px;
+}
+
+.shipping-heading > span {
+    color: var(--verde, #002f20);
+    font-size: 23px;
+}
+
+.shipping-heading h2 {
+    font-size: 18px;
+}
+
+.shipping-heading p {
+    margin: 4px 0 0;
+    color: #71685b;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.cep-control {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.cep-control > span {
+    color: #8b7656;
+}
+
+.cep-control input {
+    width: 100%;
+    min-width: 0;
+    height: 37px;
+    padding: 0 10px;
+    border: 1px solid #d4c5ad;
+    border-radius: 6px;
+    outline: none;
+    background: #fffdf8;
+    color: var(--texto, #17140f);
+    font-family: var(--fonte-texto, Arial, sans-serif);
+    font-size: 13px;
+}
+
+.cep-control input:focus {
+    border-color: var(--verde, #002f20);
+    box-shadow: 0 0 0 2px rgba(0, 47, 32, 0.1);
+}
+
+.cep-control button {
+    min-height: 37px;
+    padding: 0 13px;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 6px;
+    background: var(--verde, #002f20);
+    color: #fff;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.cep-control button:hover {
+    background: var(--verde-claro, #075337);
+}
+
+.shipping-results {
+    margin-top: 15px;
+}
+
+.shipping-results h3 {
+    margin: 0 0 8px;
+    padding: 8px 10px;
+    background: #f0e7d7;
+    color: var(--texto, #17140f);
+    border-radius: 5px;
+    font-family: var(--fonte-titulo, Georgia, serif);
+    font-size: 14px;
+}
+
+#shipping-options {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.shipping-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 10px;
+    border: 1px solid #e4d9c7;
+    border-radius: 6px;
+    background: #fffdf8;
+    cursor: pointer;
+}
+
+.shipping-option:has(input:checked) {
+    background: #e9f0e3;
+    border-color: #c6d6bd;
+}
+
+.shipping-option label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.shipping-option input {
+    accent-color: var(--verde, #002f20);
+}
+
+.shipping-option strong {
+    color: var(--verde, #002f20);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.shipping-option small {
+    display: block;
+    margin-top: 2px;
+    color: #71685b;
+    font-size: 10px;
+}
+
+.shipping-message {
+    margin: 8px 0 0;
+    color: #a7352d;
+    font-size: 12px;
+}
+
+
+/* =====================================================
+   RESUMO DO PEDIDO
+   ===================================================== */
+
+.order-summary {
+    padding: 15px;
+}
+
+.order-summary h2 {
+    margin: -15px -15px 12px;
+    padding: 11px 14px;
+    background: #f0e7d7;
+    font-size: 16px;
+}
+
+.summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 9px 0;
+    color: #51493f;
+    font-size: 13px;
+}
+
+.summary-row strong {
+    color: var(--texto, #17140f);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.summary-divider {
+    height: 1px;
+    margin: 12px 0;
+    background: #e3d8c7;
+}
+
+.summary-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.summary-total strong:first-child {
+    font-family: var(--fonte-titulo, Georgia, serif);
+    font-size: 17px;
+}
+
+.summary-total strong:last-child {
+    color: var(--verde, #002f20);
+    font-family: var(--fonte-titulo, Georgia, serif);
+    font-size: 22px;
+    white-space: nowrap;
+}
+
+.checkout-button {
+    width: 100%;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px 15px;
+    border: 0;
+    border-radius: 7px;
+    background: var(--verde, #002f20);
+    color: #fff;
+    cursor: pointer;
+    font-family: var(--fonte-texto, Arial, sans-serif);
+    font-size: 14px;
+    font-weight: 700;
+    transition: background 0.2s;
+}
+
+.checkout-button:not(:disabled):hover {
+    background: var(--verde-claro, #075337);
+}
+
+.checkout-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.checkout-message {
+    margin: 8px 0 0;
+    color: #a7352d;
+    font-size: 12px;
+    text-align: center;
+}
+
+
+/* =====================================================
+   RESPONSIVIDADE — TABLETS
+   ===================================================== */
+
+@media (max-width: 1000px) {
+
+    .cart-layout {
+        grid-template-columns: minmax(0, 1.3fr) minmax(270px, 1fr);
+        gap: 14px;
+    }
+
+    .checkout-progress {
+        padding-inline: 20px;
+    }
+
+    .progress-step {
+        gap: 6px;
+    }
+
+    .progress-step strong {
+        font-size: 12px;
+    }
+
+    .progress-step small {
+        font-size: 10px;
+    }
+
+    .cart-item {
+        grid-template-columns: 70px minmax(0, 1fr) auto;
+        gap: 10px;
+        padding: 14px;
+    }
+
+    .cart-item-image {
+        width: 70px;
+        height: 100px;
+    }
+
+}
+
+
+/* =====================================================
+   RESPONSIVIDADE — CELULARES
+   ===================================================== */
+
+@media (max-width: 760px) {
+
+    .cart-hero {
+        min-height: 145px;
+        background-image: url("../../assets/meu-kart-desk.png");
+        background-size: cover;
+        background-position: center;
+
+    }
+
+    .checkout-progress {
+        width: calc(100% - 24px);
+        padding: 15px 8px;
+        gap: 5px;
+    }
+
+    .progress-step {
+        flex-direction: column;
+        text-align: center;
+        gap: 4px;
+    }
+
+    .progress-step div {
+        align-items: center;
+    }
+
+    .progress-step strong {
+        font-size: 10px;
+    }
+
+    .progress-step small {
+        display: none;
+    }
+
+    .progress-line {
+        min-width: 8px;
+        margin-bottom: 20px;
+    }
+
+    .cart-layout {
+        width: calc(100% - 24px);
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding-top: 14px;
+    }
+
+    .cart-sidebar {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .cart-item {
+        grid-template-columns: 65px minmax(0, 1fr);
+        align-items: start;
+    }
+
+    .cart-item-image {
+        width: 65px;
+        height: 92px;
+    }
+
+    .cart-item-controls {
+        grid-column: 2;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        gap: 8px;
+    }
+
+    .remove-item {
+        margin-left: auto;
+    }
+
+    .cart-benefits {
+        grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 16px 10px;
+}
+
+    .benefit-card {
+        padding: 3px;
+    }
+
+    .benefit-card strong {
+        font-size: 11px;
+    }
+
+    .benefit-card p {
+        font-size: 10px;
+    }
+
+}
+
+
+/* =====================================================
+   RESPONSIVIDADE — CELULARES PEQUENOS
+   ===================================================== */
+
+@media (max-width: 380px) {
+
+    .cart-hero h1 {
+        font-size: 26px;
+    }
+
+    .cart-hero p {
+        font-size: 12px;
+    }
+
+    .cart-item {
+        gap: 9px;
+        padding: 12px;
+    }
+
+    .cart-item-title {
+        font-size: 15px;
+    }
+
+    .cart-item-description {
+        font-size: 12px;
+    }
+
+    .cart-benefits {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .benefit-card {
+        padding: 8px;
+    }
+
+    .benefit-card p {
+        margin-top: 3px;
+    }
+
+    .cep-control {
+        flex-wrap: wrap;
+    }
+
+    .cep-control input {
+        flex: 1;
+    }
+
+}
+
+/* NAVEGAÇÃO DO CARRINHO NO MOBILE */
+
+@media (max-width: 850px) {
+
+    body.cart-page .site-header .header-actions .main-nav {
+        position: static !important;
+        display: flex !important;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+
+        width: auto;
+        padding: 0;
+        margin: 0;
+        gap: 0;
+
+        background: transparent;
+    }
+
+    body.cart-page .site-header .header-actions .main-nav a {
+        display: inline-flex;
+        align-items: center;
+        padding: 8px 0;
+        color: var(--branco);
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+}

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conheça e adquira os livros de Alan Kirk.">
+
+    <title>Loja do Autor | Alan Kirk</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../css.s/css/global.css">
+    <link rel="stylesheet" href="../css.s/css/loja.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body class="store-page">
+
+    <!-- CABEÇALHO -->
+    <header class=" site-header store-page-header">
+
+        <a class="brand" href="index.html" aria-label="Página inicial de Alan Kirk — Escritor">
+            <img class="brand-logo" src="../../assets/books-assets/Signature-Logo.png" alt="Alan Kirk — Escritor">
+        </a>
+
+
+
+        <div class="header-actions">
+
+            <a class="cart-link" href="carrinho.html" aria-label="Carrinho de compras">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count">0</span>
+            </a>
+
+            <nav class="main-nav" aria-label="Navegação principal">
+                <a href="index.html">Início</a>
+                <a href="loja.html#contato">Contato</a>
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main>
+
+        <!-- BANNER DA LOJA -->
+        <section class="store-hero" aria-labelledby="store-title">
+
+            <h1 id="store-title" class="sr-only">
+                Loja do Autor — Alan Kirk
+            </h1>
+
+        </section>
+
+
+        <!-- ÁREA DA LOJA -->
+        <section class="store-layout content-width">
+
+
+            <aside class="filters-panel" aria-label="Filtros de livros">
+
+
+                <div class="lancamentos-livros">
+                    <h2>Lançamentos</h2>
+
+                    <div class="lancamento-item" id="lancamentos">
+
+                        <img src="../assets/books-assets/Elegant Green and Gold Landscape Book Cover-2 (1).png"
+                            alt="Capa do livro Caminhos da Esperança" loading="lazy">
+
+                        <div class="lancamento-info">
+
+                            <h3>Caminhos da Esperança</h3>
+
+                            <p>
+                                Uma jornada de fé, superação e recomeço.
+                            </p>
+
+                            <strong>R$ 49,90</strong>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </aside>
+
+
+            <!-- CATÁLOGO DE LIVROS -->
+            <section class="catalog" aria-labelledby="catalog-title">
+
+                <div class="catalog-heading">
+
+                    <h2 id="catalog-title">
+                        Meus Livros
+                    </h2>
+
+                    <label class="sort-control" for="sort-books">
+                        Ordenar por:
+
+                        <select id="sort-books">
+                            <option value="featured">Mais vendidos</option>
+                            <option value="price-asc">Menor preço</option>
+                            <option value="price-desc">Maior preço</option>
+                            <option value="name">Nome</option>
+                        </select>
+                    </label>
+
+                </div>
+
+
+                <!-- CARROSSEL -->
+                <div class="books-carousel">
+
+                    <button class="books-arrow books-arrow-prev" type="button" aria-label="Ver livros anteriores"
+                        data-books-prev>
+                        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                    </button>
+
+                    <div class="books-viewport">
+
+                        <div class="book-grid" id="book-grid">
+
+                            <!-- LIVRO 1 -->
+                            <article class="book-card" data-id="livro-1" data-category="reflexao" data-price="49.90"
+                                data-name="Caminhos da Esperança">
+
+                                <img class="book-cover-image"
+                                    src="../assets/books-assets/Elegant Green and Gold Landscape Book Cover-2 (1).png"
+                                    alt="Capa do livro Caminhos da Esperança" loading="lazy">
+
+                                <h3>Caminhos da Esperança</h3>
+
+                                <p class="book-author">Alan Kirk</p>
+
+                                <div class="rating" aria-label="5 estrelas, 126 avaliações">
+                                    ★★★★★
+                                    <small>(126 avaliações)</small>
+                                </div>
+
+                                <p>
+                                    Uma jornada de fé, superação e recomeço.
+                                </p>
+
+                                <strong class="book-price">
+                                    R$ 49,90
+                                </strong>
+
+                                <div class="book-actions">
+
+                                    <button class="buy-button" type="button" data-add="livro-1">
+                                        <i class="fas fa-shopping-cart"></i> Comprar
+                                    </button>
+
+                                    <span class="favorite-mark" aria-hidden="true">
+                                        <i class="fas fa-heart"></i>
+                                    </span>
+
+                                </div>
+
+                            </article>
+
+
+                            <!-- LIVRO 2 -->
+                            <article class="book-card" data-id="livro-2" data-category="romance" data-price="44.90"
+                                data-name="O Silêncio das Escolhas">
+
+                                <img class="book-cover-image"
+                                    src="../assets/books-assets/Alan Kirk’s Golden Mountain Path-3.png"
+                                    alt="Capa do livro O Silêncio das Escolhas" loading="lazy">
+
+                                <h3>O Silêncio das Escolhas</h3>
+
+                                <p class="book-author">Alan Kirk</p>
+
+                                <div class="rating" aria-label="5 estrelas, 89 avaliações">
+                                    ★★★★★
+                                    <small>(89 avaliações)</small>
+                                </div>
+
+                                <p>
+                                    Reflexões sobre decisões que moldam o nosso destino.
+                                </p>
+
+                                <strong class="book-price">
+                                    R$ 44,90
+                                </strong>
+
+                                <div class="book-actions">
+
+                                    <button class="buy-button" type="button" data-add="livro-2">
+                                        <i class="fas fa-shopping-cart"></i> Comprar
+                                    </button>
+
+                                    <span class="favorite-mark" aria-hidden="true">
+                                        <i class="fas fa-heart"></i>
+                                    </span>
+
+                                </div>
+
+                            </article>
+
+
+                            <!-- LIVRO 3 -->
+                            <article class="book-card" data-id="livro-3" data-category="autoajuda" data-price="39.90"
+                                data-name="Recomeço">
+
+                                <img class="book-cover-image"
+                                    src="../assets/books-assets/Elegant Green and Gold Landscape Book Cover-2 (1).png"
+                                    alt="Capa do livro Recomeço" loading="lazy">
+
+                                <h3>Recomeço</h3>
+
+                                <p class="book-author">Alan Kirk</p>
+
+                                <div class="rating" aria-label="5 estrelas, 72 avaliações">
+                                    ★★★★★
+                                    <small>(72 avaliações)</small>
+                                </div>
+
+                                <p>
+                                    Uma história de transformação, coragem e novos propósitos.
+                                </p>
+
+                                <strong class="book-price">
+                                    R$ 39,90
+                                </strong>
+
+                                <div class="book-actions">
+
+                                    <button class="buy-button" type="button" data-add="livro-3">
+                                        <i class="fas fa-shopping-cart"></i> Comprar
+                                    </button>
+
+                                    <span class="favorite-mark" aria-hidden="true">
+                                        <i class="fas fa-heart"></i>
+                                    </span>
+
+                                </div>
+
+                            </article>
+
+
+                            <!-- LIVRO 4 -->
+                            <article class="book-card" data-id="livro-4" data-category="espiritualidade"
+                                data-price="54.90" data-name="Entre Novos Horizontes">
+
+                                <img class="book-cover-image"
+                                    src="../assets/books-assets/Alan Kirk’s Golden Mountain Path-3 (1).png"
+                                    alt="Capa do livro Entre Novos Horizontes" loading="lazy">
+
+                                <h3>Entre Novos Horizontes</h3>
+
+                                <p class="book-author">Alan Kirk</p>
+
+                                <div class="rating" aria-label="5 estrelas, 58 avaliações">
+                                    ★★★★★
+                                    <small>(58 avaliações)</small>
+                                </div>
+
+                                <p>
+                                    Descubra que sempre é possível sonhar de novo.
+                                </p>
+
+                                <strong class="book-price">
+                                    R$ 54,90
+                                </strong>
+
+                                <div class="book-actions">
+
+                                    <button class="buy-button" type="button" data-add="livro-4">
+                                        <i class="fas fa-shopping-cart"></i> Comprar
+                                    </button>
+
+                                    <span class="favorite-mark" aria-hidden="true">
+                                        <i class="fas fa-heart"></i>
+                                    </span>
+
+                                </div>
+
+                            </article>
+
+                        </div>
+
+                    </div>
+
+                    <button class="books-arrow books-arrow-next" type="button" aria-label="Ver próximos livros"
+                        data-books-next>
+                        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                    </button>
+
+                </div>
+
+
+                <!-- ESTADO SEM RESULTADOS -->
+                <p class="empty-state" id="empty-state" role="status" hidden>
+                    Nenhum livro encontrado com esses filtros.
+                </p>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ DE BENEFÍCIOS -->
+    <footer class="benefits-footer" id="contato">
+
+        <!-- FRETE -->
+        <a href="carrinho.html#frete" class="benefit-link">
+            <span class="benefit-icon" aria-hidden="true">
+                <i class="fas fa-truck"></i>
+            </span>
+
+            <p>
+                <strong>Frete para todo o Brasil</strong>
+                <small>Calcule no carrinho</small>
+            </p>
+        </a>
+
+        <!-- PAGAMENTO -->
+        <a href="carrinho.html#pagamento" class="benefit-link">
+            <span class="benefit-icon" aria-hidden="true">
+                <i class="fa-regular fa-credit-card"></i>
+            </span>
+
+            <p>
+                <strong>Pagamento seguro</strong>
+                <small>Pix e cartão</small>
+            </p>
+        </a>
+
+        <!-- COMPRA PROTEGIDA -->
+        <a href="carrinho.html#seguranca" class="benefit-link">
+            <span class="benefit-icon" aria-hidden="true">
+                <i class="fa-solid fa-shield-halved"></i>
+            </span>
+
+            <p>
+                <strong>Compra protegida</strong>
+                <small>Seus dados em segurança</small>
+            </p>
+        </a>
+
+        <!-- WHATSAPP -->
+        <a href="https://wa.me/5581995963601" class="benefit-link" target="_blank" rel="noopener noreferrer">
+
+            <span class="benefit-icon" aria-hidden="true">
+                <i class="fa-brands fa-whatsapp"></i>
+            </span>
+
+            <p>
+                <strong>Atendimento via WhatsApp</strong>
+                <small>Tire suas dúvidas</small>
+            </p>
+        </a>
+
+    </footer>
+
+
+
+    <!-- NOTIFICAÇÕES -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="../js/api.js" defer></script>
+    <script src="../js/loja.js" defer></script>
+
+</body>
+
+</html>
